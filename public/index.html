@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalkRoom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="card hero">
+      <div class="badge">Live voice rooms</div>
+      <h1>TalkRoom</h1>
+      <p>Practice English with real people in simple public voice rooms.</p>
+
+      <input id="username" placeholder="Your name" maxlength="30" />
+
+      <button id="showRoomsBtn">Join a Room</button>
+      <button id="showCreateBtn" class="secondary">Create Room</button>
+    </section>
+
+    <section id="create" class="card hidden">
+      <h2>Create Room</h2>
+      <p class="muted">Start a public room for English practice.</p>
+
+      <input id="roomName" placeholder="Room name" maxlength="60" />
+
+      <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+        <option>Mixed Level</option>
+      </select>
+
+      <select id="topic">
+        <option>Casual Chat</option>
+        <option>IELTS Speaking</option>
+        <option>Interview Practice</option>
+        <option>Travel</option>
+        <option>Technology</option>
+      </select>
+
+      <button id="createRoomBtn">Create and Join</button>
+      <button class="backBtn secondary">Back</button>
+    </section>
+
+    <section id="rooms" class="card hidden">
+      <div class="top-row">
+        <div>
+          <h2>Public Rooms</h2>
+          <p class="muted">Choose a room and allow microphone access.</p>
+        </div>
+        <button id="refreshBtn" class="small secondary">Refresh</button>
+      </div>
+      <div id="roomList"></div>
+      <button class="backBtn secondary">Back</button>
+    </section>
+
+    <section id="call" class="card hidden">
+      <div class="room-header">
+        <div>
+          <div class="badge connected">Connected</div>
+          <h2 id="currentRoomName">Room</h2>
+          <p id="currentRoomMeta" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="users"></div>
+
+      <button id="muteBtn">Mute</button>
+      <button id="leaveBtn" class="danger">Leave</button>
+
+      <div id="audioContainer"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
